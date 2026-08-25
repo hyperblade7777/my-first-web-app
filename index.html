@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akara & Moi Moi Delivery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">🥘 AkaraMoi</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+    </nav>
+
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="small-title">HOT • FRESH • DELICIOUS</p>
+
+        <h1>
+          Fresh Nigerian<br>
+          <span>Akara & Moi Moi</span>
+        </h1>
+
+        <p>
+          Deliciously prepared and delivered straight to your doorstep.
+        </p>
+
+        <a href="#menu" class="main-btn">Order Now →</a>
+      </div>
+
+      <div class="hero-food">
+        <div class="food-circle">🍽️</div>
+      </div>
+    </section>
+
+
+    <!-- MENU -->
+    <section class="menu-section" id="menu">
+
+      <div class="section-heading">
+        <p>OUR MENU</p>
+        <h2>Choose Your Favourite</h2>
+      </div>
+
+      <div class="menu-grid">
+
+        <div class="food-card">
+          <div class="food-image akara">🥯</div>
+
+          <div class="food-info">
+            <h3>Classic Akara</h3>
+            <p>Crispy, hot and freshly fried bean cakes.</p>
+
+            <div class="food-bottom">
+              <strong>₦1,500</strong>
+              <button onclick="addToCart('Classic Akara', 1500)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="food-card">
+          <div class="food-image moimoi">🍮</div>
+
+          <div class="food-info">
+            <h3>Classic Moi Moi</h3>
+            <p>Soft, delicious steamed bean pudding.</p>
+
+            <div class="food-bottom">
+              <strong>₦1,800</strong>
+              <button onclick="addToCart('Classic Moi Moi', 1800)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="food-card">
+          <div class="food-image akara">🍳</div>
+
+          <div class="food-info">
+            <h3>Akara & Egg</h3>
+            <p>Fresh akara served with delicious boiled egg.</p>
+
+            <div class="food-bottom">
+              <strong>₦2,200</strong>
+              <button onclick="addToCart('Akara & Egg', 2200)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="food-card">
+          <div class="food-image moimoi">🥚</div>
+
+          <div class="food-info">
+            <h3>Moi Moi Special</h3>
+            <p>Moi moi with egg and tasty special toppings.</p>
+
+            <div class="food-bottom">
+              <strong>₦2,500</strong>
+              <button onclick="addToCart('Moi Moi Special', 2500)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- WHY US -->
+    <section class="why-us">
+
+      <div>
+        <span>🔥</span>
+        <h3>Always Fresh</h3>
+        <p>Prepared fresh for every order.</p>
+      </div>
+
+      <div>
+        <span>🚴</span>
+        <h3>Fast Delivery</h3>
+        <p>Quick delivery to your location.</p>
+      </div>
+
+      <div>
+        <span>❤️</span>
+        <h3>Made With Love</h3>
+        <p>Quality ingredients in every meal.</p>
+      </div>
+
+    </section>
+
+
+    <!-- ORDER -->
+    <section class="order-section" id="order">
+
+      <div class="section-heading">
+        <p>DELIVERY</p>
+        <h2>Complete Your Order</h2>
+      </div>
+
+      <form id="orderForm">
+
+        <div class="input-row">
+
+          <div>
+            <label>Full Name</label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="Enter your name"
+              required
+            >
+          </div>
+
+          <div>
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              placeholder="08012345678"
+              required
+            >
+          </div>
+
+        </div>
+
+        <label>Delivery Address</label>
+
+        <textarea
+          id="address"
+          placeholder="Enter your delivery address"
+          required
+        ></textarea>
+
+        <label>Delivery Instructions</label>
+
+        <textarea
+          id="instructions"
+          placeholder="Optional instructions..."
+        ></textarea>
+
+        <button class="checkout-btn" type="submit">
+          Place Order
+        </button>
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+  <!-- CART -->
+  <div class="cart-overlay" id="cartOverlay">
+
+    <div class="cart">
+
+      <div class="cart-header">
+        <h2>Your Cart 🛒</h2>
+        <button onclick="closeCart()">✕</button>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">₦0</strong>
+      </div>
+
+      <button
+        class="checkout-cart-btn"
+        onclick="goToCheckout()"
+      >
+        Continue to Checkout
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- SUCCESS -->
+  <div class="success-popup" id="successPopup">
+
+    <div class="success-box">
+
+      <div class="success-icon">✓</div>
+
+      <h2>Order Received!</h2>
+
+      <p id="successMessage">
+        Your delicious food is on the way.
+      </p>
+
+      <button onclick="closeSuccess()">
+        Done
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <footer>
+    <h3>🥘 AkaraMoi</h3>
+    <p>Fresh Nigerian food delivered to you.</p>
+    <p>© 2026 AkaraMoi</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
